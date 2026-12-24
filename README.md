@@ -3,7 +3,7 @@
   <h1>SkyStrike</h1>
   <p><strong>An interactive aviation incident simulator</strong></p>
   <p>Python 3.11+ &nbsp; · &nbsp; Flask &nbsp; · &nbsp; JavaScript &nbsp; · &nbsp; SVG</p>
-  <p><a href="https://github.com/SoheilJalaeian/SkyStrike/releases/latest">Latest release</a> &nbsp; · &nbsp; <a href="#run-locally">Quick start</a> &nbsp; · &nbsp; <a href="READM.md">Guided exercise</a> &nbsp; · &nbsp; <a href="docs/analytics.png">Analytics</a> &nbsp; · &nbsp; <a href="docs/mobile.png">Mobile view</a></p>
+  <p><a href="https://github.com/SoheilJalaeian/SkyStrike/releases/latest">Latest release</a> &nbsp; · &nbsp; <a href="#run-locally">Quick start</a> &nbsp; · &nbsp; <a href="docs/guided-exercise.md">Guided exercise</a> &nbsp; · &nbsp; <a href="docs/analytics.png">Analytics</a> &nbsp; · &nbsp; <a href="docs/mobile.png">Mobile view</a></p>
   <a href="https://github.com/SoheilJalaeian/SkyStrike/actions/workflows/tests.yml"><img alt="SkyStrike checks" src="https://github.com/SoheilJalaeian/SkyStrike/actions/workflows/tests.yml/badge.svg?branch=main"></a>
 </div>
 
@@ -35,7 +35,7 @@ python3 -m venv .venv
 .venv/bin/python main.py
 ```
 
-Open [127.0.0.1:5000](http://127.0.0.1:5000). Select **Run simulation**, choose **Entire fleet**, then **Mixed system failures**. Each flight will show a different fault. The [guided exercise](READM.md) includes the expected values after each recovery.
+Open [127.0.0.1:5000](http://127.0.0.1:5000). Select **Run simulation**, choose **Entire fleet**, then **Mixed system failures**. Each flight will show a different fault. The [guided exercise](docs/guided-exercise.md) includes the expected values after each recovery.
 
 ## Explore the simulator
 

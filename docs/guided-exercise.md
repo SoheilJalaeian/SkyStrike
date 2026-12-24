@@ -1,6 +1,6 @@
 # SkyStrike · Guided exercise
 
-[Setup and project overview](README.md) · [Open the local dashboard](http://127.0.0.1:5000/)
+[Setup and project overview](../README.md) · [Open the local dashboard](http://127.0.0.1:5000/)
 
 **Can you restore one flight without affecting the others?** Start with a fresh server and keep all four defense monitors enabled.
 
