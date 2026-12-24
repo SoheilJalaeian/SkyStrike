@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 650 186">
+  <title>Twin-engine passenger jet in SkyStrike livery</title>
+  <defs>
+    <linearGradient id="body" x2="0" y2="1">
+      <stop stop-color="#cad8e2"/><stop offset=".18" stop-color="#fff"/>
+      <stop offset=".46" stop-color="#eef4f8"/><stop offset=".74" stop-color="#a7bdcc"/>
+      <stop offset=".88" stop-color="#657f96"/><stop offset="1" stop-color="#314860"/>
+    </linearGradient>
+    <linearGradient id="tail" x2="1" y2=".2">
+      <stop stop-color="#006787"/><stop offset=".65" stop-color="#11b7c8"/><stop offset="1" stop-color="#55ebdf"/>
+    </linearGradient>
+    <linearGradient id="rim" x2="0" y2="1">
+      <stop stop-color="#b7c6cf"/><stop offset=".25" stop-color="#f1f8fd"/><stop offset=".6" stop-color="#778da2"/><stop offset="1" stop-color="#27394d"/>
+    </linearGradient>
+    <linearGradient id="motor" x2=".1" y2="1">
+      <stop stop-color="#096594"/><stop offset=".32" stop-color="#34d7e1"/><stop offset=".6" stop-color="#068dab"/><stop offset="1" stop-color="#003450"/>
+    </linearGradient>
+    <pattern id="windows" width="9.7" height="8" patternUnits="userSpaceOnUse" y="92">
+      <rect x="1" width="4.5" height="6.6" rx="2.1" fill="#27394b"/>
+    </pattern>
+    <g id="door" stroke="#667d8f" stroke-width="1.2">
+      <rect width="13" height="30" rx="3" fill="none"/><circle cx="6.5" cy="9.5" r="2" fill="#466078"/>
+      <path d="M3 18h6"/>
+    </g>
+  </defs>
+  <g transform="rotate(-2 330 100)">
+    <path fill="url(#rim)" d="M266 84 170 48l-16-17 3 18 77 38z"/>
+    <path fill="url(#tail)" d="m56 85-27-81h21q6 0 13 8l59 57 55 15z"/>
+    <path fill="#0d385a" d="m29 4 12 1 24 52 51 21 17 11H56z"/>
+    <path fill="#fff" d="m53 43 36-15-13 32-7-12 13-13-17 11z"/>
+    <path fill="url(#body)" d="m16 87 37-10q57-2 142-1h355q28 0 42 13l12 10q25 10 21 18-4 12-72 16H205q-23 0-52-5L25 98q-11-3-9-11"/>
+    <path fill="#123c5d" d="M17 87q29-13 112-11l50 1q-27 11-34 28l-11 18-104-24-14-6z"/>
+    <path fill="url(#tail)" d="M58 79q61 8 153-3-48 17-49 54l-30-6q2-29-74-45"/>
+    <path fill="#0e4664" d="M155 128q7-32 51-50-32 20-34 53z"/>
+    <path fill="#028caa" d="M178 124h429q-25 8-68 8H200z" opacity=".76"/>
+    <path fill="#395367" d="M191 131h383l-29 3H220z"/>
+    <path fill="url(#windows)" d="M210 92h92v8h-92zM338 92h202v8H338z"/>
+    <g fill="none" stroke="#657b91" stroke-width="1.15">
+      <rect x="306" y="88" width="10" height="15" rx="2"/>
+      <rect x="321" y="88" width="10" height="15" rx="2"/>
+    </g>
+    <path d="M309 92h4v6h-4zm15 0h4v6h-4z" fill="#283c4e"/>
+    <use href="#door" x="189" y="86"/><use href="#door" x="548" y="86"/>
+    <path fill="#172d42" d="M574 90h7v7h-7zm9 0h8l6 7h-13zm10 0q6 3 12 10l-6-2z"/>
+    <path stroke="#889aaf" fill="none" d="M610 102q4 11-2 21M483 116h41v12h-41zM220 116h47v12h-47z"/>
+    <path fill="#dde9f2" d="m460 76-7-8 3-1 10 9zm-180 0-6-7 3-1 9 8z"/>
+    <path fill="url(#rim)" d="M87 91 9 66h12l105 25-20 4z"/>
+    <path fill="#92a6b2" d="m10 67-3-4h13l9 5z"/>
+    <path fill="#324b60" d="M280 125q35 26 101 14l49-9-111-17z"/>
+    <path fill="url(#rim)" d="M204 119q54 25 153 18l26-13-82-13z"/>
+    <path fill="url(#body)" d="M378 122 185 89l-56-5-26-19-7 1 17 27 135 27 51 7z"/>
+    <path fill="#8098ab" d="M112 91 327 118l48 5-77 4z"/>
+    <path fill="url(#tail)" d="M95 60h6l27 24-16 8z"/>
+    <path fill="#496279" d="m346 123 63-2 22 13-76 9z"/>
+    <path fill="url(#rim)" d="m298 142 21-6 32-2v26l-34-5-17-5z"/>
+    <path fill="#30465c" d="m318 136 21-1v23l-21-3z"/>
+    <path fill="url(#motor)" d="M344 133q22-12 86-8c11 1 12 43 0 44q-64 1-86-10z"/>
+    <path fill="url(#rim)" d="M421 125h12c12 0 12 44 0 44h-12c11-2 11-42 0-44"/>
+    <ellipse cx="434" cy="147" rx="6.2" ry="20.3" fill="#162c42"/>
+    <path d="m379 142 23-8-8 21-5-8 8-9-11 7z" fill="white"/>
+  </g>
+</svg>

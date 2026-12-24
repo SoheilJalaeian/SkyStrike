@@ -1,0 +1,47 @@
+{% macro icon(name) -%}
+<svg class="icon" aria-hidden="true"><use href="/static/img/icons.svg#{{ name }}"></use></svg>
+{%- endmacro %}
+{% macro tool(id, name, label) -%}
+<button id="{{ id }}" type="button" class="tool" title="{{ label }}" aria-label="{{ label }}">{{ icon(name) }}</button>
+{%- endmacro %}
+{% macro metrics(items) %}
+<div class="metrics">
+  {% for color, symbol, label, id in items %}
+  <div class="metric panel {{ color }}">
+    <span class="tile">{{ icon(symbol) }}</span>
+    <div><div>{{ label }}</div><strong id="{{ id }}">—</strong></div>
+  </div>
+  {% endfor %}
+</div>
+{% endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090f19">
+  <title>{% block title %}Dashboard{% endblock %} · SkyStrike</title>
+  <link rel="icon" href="/static/img/mark.svg">
+  <link rel="stylesheet" href="/static/css/site.css">
+  <script type="module" src="/static/js/app.js"></script>
+</head>
+<body data-page="{{ request.endpoint }}" data-interval="{{ config.UPDATE_INTERVAL }}">
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="/"><img src="/static/img/mark.svg" alt="">SkyStrike</a>
+    <nav>
+      {% for link, name, symbol in [('/', 'Dashboard', 'dash'), ('/analytics','Analytics','analytics'), ('/documentation','Documentation','book')] %}
+      <a href="{{ link }}" {% if request.path == link %}aria-current="page"{% endif %}>{{ icon(symbol) }}{{ name }}</a>
+      {% endfor %}
+    </nav>
+    <div class="utility"><span id="online" class="dot">Connecting</span><span class="time">{{ icon("clock") }}<time id="utc"></time></span></div>
+  </div>
+</header>
+<main class="wrap">
+  <noscript>Enable JavaScript to interact with the simulator.</noscript>
+  {% block content %}{% endblock %}
+</main>
+<footer class="wrap">SkyStrike &nbsp; / &nbsp; Simulated data only <a href="/health">Server health</a></footer>
+<div role="status" id="toast" hidden></div>
+</body>
+</html>

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Documentation{% endblock %}
+{% block content %}
+<div class="heading"><h1>Simulator guide</h1><a href="/">Open dashboard</a></div>
+<div class="guide">
+  <section class="panel">
+    <h2>{{ icon('plane') }}First exercise</h2>
+    <p>Choose a flight on the map, then open <strong>Run simulation</strong>. Select ADS-B and altitude spoofing. Look for the change in altitude and check the event log. Expand the event to see which monitors responded.</p>
+    <p>Open ADS-B in Aircraft details and select <strong>Restore system</strong>. The original altitude returns, the threat count drops and the event stays in the log as resolved.</p>
+  </section>
+  <section class="panel">
+    <h2>{{ icon('radar') }}Reading the map</h2>
+    <p>Drag to pan, use + and − to zoom, or use the crosshair to return to the regional view. Use the arrows in Aircraft details to cycle through all flights. Map labels show simulated positions. The arcs illustrate headings. They are not recorded routes.</p>
+    <p>Live means that this dashboard is polling the simulator. No aircraft, external tracking services or radios are connected. The regional map uses <a href="https://www.naturalearthdata.com/">Natural Earth</a> data.</p>
+  </section>
+  <section class="panel">
+    <h2>{{ icon('shield') }}Fleet drills and defenses</h2>
+    <p>Choose Entire fleet as the target for one incident per flight. Intrusion detection registers all scenarios. Data validation responds to inconsistent or repeated readings, encryption to altered transmissions and inputs, and backup systems to simulated outages. Disable a monitor and repeat an exercise to compare detection.</p>
+    <p>These are illustrative rules. Monitors record responses. Use Recovery options to restore one aircraft or selected systems. Reset fleet restores all readings and monitors, including monitor counters.</p>
+  </section>
+  <section class="panel">
+    <h2>{{ icon('analytics') }}Metrics and event history</h2>
+    <p>Each affected subsystem counts once as an active threat until restored. Health is the fraction of the nine subsystems that are normal. A recorded incident counts as detected if any enabled monitor responded.</p>
+    <p>Everyone connected to the same server shares the exercise. Analytics covers the latest {{config.MAX_LOG_ENTRIES}} events. Export events before clearing the log or restarting the server. Clearing removes historical counts only.</p>
+    <details><summary>JSON interface</summary>
+      <p>Read <code>GET /api/fleet_status</code> for the current snapshot and <code>GET /api/threat_analysis</code> for the last five minutes. Use <code>GET /health</code> for a connection check. The project README lists the write operations and input fields.</p>
+    </details>
+  </section>
+</div>
+{% endblock %}

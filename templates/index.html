@@ -1,0 +1,113 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="heading">
+  <h1>Fleet overview</h1>
+  <div class="actions">
+    <button id="reset">{{ icon('reset') }}Reset fleet</button>
+    <button id="run" class="primary">{{ icon('play') }}Run simulation</button>
+  </div>
+</div>
+{{ metrics([('aqua','plane','Aircraft tracked','tracked'),('red','alert','Active threats','active'),('purple','shield','Defenses online','protected'),('green','pulse','System health','health')]) }}
+<div class="grid">
+  <section class="panel" id="airspace">
+    <div class="panel-head">
+      <h2>{{ icon('radar') }}Airspace monitor</h2>
+      <span id="live" class="dot">Live</span>
+      <div class="tools">
+        {{ tool('layers','layers','Map layers') }}
+        {{ tool('expand','expand','Expand map') }}
+      </div>
+      <div id="options" hidden>
+        <label><input type="checkbox" id="trails" checked>Flight paths</label>
+        <label><input type="checkbox" id="places" checked>City labels</label>
+        <label><input type="checkbox" id="gridlines" checked>Grid lines</label>
+      </div>
+    </div>
+    <div id="map" aria-label="Simulated airspace. Drag to pan or select a flight.">
+      <div id="world"><img src="/static/img/region.svg" alt="" draggable="false"></div>
+      <div id="lines"></div><div id="cities"></div>
+      <svg id="routes" aria-hidden="true"></svg>
+      <div id="planes"></div>
+      <div class="zoom">
+        {{ tool('in','plus','Zoom in') }}{{ tool('out','minus','Zoom out') }}
+        {{ tool('recenter','center','Fit fleet') }}
+      </div>
+      <div class="legend"><span class="dot">Selected</span><span class="dot">Normal</span><span class="dot">Threat</span></div>
+    </div>
+  </section>
+  <section class="panel" id="detail">
+    <div class="panel-head">
+      <h2>{{ icon('plane') }}Aircraft details</h2>
+      <div class="tools">{{ tool('prev','left','Previous aircraft') }}<span id="index"></span>{{ tool('next','right','Next aircraft') }}</div>
+    </div>
+    <div class="profile">
+      <div class="identity">
+        <h3 id="callsign">—</h3><span id="model"></span>
+        <span class="dot badge" id="status"></span>
+      </div>
+      <img src="/static/img/jet.svg" alt="Passenger jet in SkyStrike colors" id="jet">
+    </div>
+    <div class="readings">
+      {% for sym, name, id in [('alt','Altitude','alt'),('speed','Speed','speed'),('compass','Heading','hdg')] %}
+      <div><span>{{ icon(sym) }}{{ name }}</span><strong id="{{ id }}">—</strong></div>
+      {% endfor %}
+    </div>
+    <div id="systems">
+      {% for key, label in systems.items() %}
+      <button data-system="{{ key }}">{{ icon(['radio','sliders','headphones'][loop.index0]) }}{{ label }}<span class="dot"></span>{{ icon('right') }}</button>
+      {% endfor %}
+    </div>
+    <button id="recover" hidden>{{ icon('shield') }}Recovery options</button>
+  </section>
+  <section class="panel events">
+    <div class="panel-head">
+      <h2>{{ icon('list') }}Event log</h2>
+      <div class="tools">
+        <select id="filter" aria-label="Filter events">
+          <option value="">All events</option><option value="threat">Threats</option>
+          <option value="recovery">Recovery</option><option value="defense">Defense</option>
+          <option value="system">System</option>
+        </select>
+        {{ tool('export','download','Export filtered events as CSV') }}{{ tool('clear','trash','Clear event log') }}
+      </div>
+    </div>
+    <div id="log"></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>{{ icon('shield') }}Defense systems</h2><span id="enabled"></span></div>
+    <div id="defenses"></div>
+  </section>
+</div>
+<dialog id="simulation">
+  <form id="scenario">
+    <div class="panel-head"><h2>{{ icon('play') }}Run simulation</h2>{{ tool('cancel','close','Close') }}</div>
+    <div class="fields">
+      <label>Target<select id="target"></select></label>
+      <label id="system-field">System<select id="system">{% for key, label in systems.items() %}<option value="{{key}}">{{label}}</option>{% endfor %}</select></label>
+      <label>Scenario<select id="attack">
+        {% for key, item in scenarios.items() %}<option data-sys="{{item.system}}" value="{{key}}">{{item.name}} · {{item.severity}}</option>{% endfor %}
+        {% for key, item in presets.items() %}<option data-sys="fleet" value="{{key}}">{{item[0]}}</option>{% endfor %}
+      </select></label>
+      <p>Only simulated telemetry changes. Use recovery options to restore the original readings.</p>
+      <button type="submit" class="primary">{{ icon('play') }}Run scenario</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="info">
+  <div class="panel-head"><h2 id="info-title"></h2>{{ tool('dismiss','close','Close') }}</div>
+  <div class="fields">
+    <div id="readout"></div>
+    <button class="primary" id="repair">Restore system</button>
+    <button id="simulate-system">Simulate a threat</button>
+    <div id="countermeasures">
+      {% for key, item in actions.items() %}<button data-action="{{key}}">{{item[0]}}</button>{% endfor %}
+    </div>
+  </div>
+</dialog>
+<dialog id="confirm">
+  <form method="dialog" class="fields">
+    <h2 id="confirm-title"></h2><p id="warning"></p>
+    <div class="actions"><button value="cancel">Cancel</button><button id="proceed" value="yes" class="primary">Confirm</button></div>
+  </form>
+</dialog>
+{% endblock %}

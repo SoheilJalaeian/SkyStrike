@@ -1,0 +1,11 @@
+[project]
+name = "skystrike"
+version = "1.0.0"
+description = "An offline aviation incident simulator and interactive fleet dashboard"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = ["Flask>=3.1.3,<4"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"

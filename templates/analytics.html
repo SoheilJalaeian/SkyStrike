@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Analytics{% endblock %}
+{% block content %}
+<div class="heading">
+  <h1>Fleet analytics</h1>
+  <select id="window" aria-label="Incident time range">
+    <option value="0">All recorded events</option><option value="5">Last 5 minutes</option>
+    <option value="30">Last 30 minutes</option><option value="60">Last hour</option>
+  </select>
+</div>
+{{ metrics([('aqua','radar','Simulated incidents','total'),('purple','shield','Detected incidents','detected'),('red','alert','Active threats','active'),('green','pulse','System health','health')]) }}
+<p>Bars show each share of incidents in the selected time range. Active threats and system health reflect current conditions.</p>
+<div class="grid charts">
+  <section class="panel">
+    <div class="panel-head"><h2>{{ icon('pulse') }}Incident outcomes</h2></div>
+    <div class="outcomes">
+      {% for id, label, color in [('coverage', 'Detected', 'purple'), ('resolution', 'Resolved', 'green')] %}
+      <div class="{{color}}">
+        <div class="ring">
+          <svg viewBox="0 0 100 100" aria-hidden="true">
+            <circle cx="50" cy="50" r="43" pathLength="100"/>
+            <circle id="{{id}}" cx="50" cy="50" r="43" pathLength="100" stroke-dasharray="0 100"/>
+          </svg>
+          <strong id="{{id}}-value">—</strong>
+        </div>
+        {{label}}
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+  <section class="panel aqua">
+    <div class="panel-head"><h2>{{ icon('shield') }}Monitor responses</h2></div>
+    <div class="breakdown" id="by-monitor"></div>
+  </section>
+  {% for id, name, sym, color in [('by-system','Incidents by system','sliders','aqua'),('by-plane','Incidents by aircraft','plane','purple'),('by-level','Severity distribution','alert','red'),('advice','Recommended actions','shield','green')] %}
+  <section class="panel {{color}}">
+    <div class="panel-head"><h2>{{ icon(sym) }}{{ name }}</h2></div>
+    <div id="{{id}}" class="breakdown"></div>
+  </section>
+  {% endfor %}
+</div>
+<p class="note">Each incident can trigger multiple monitors. Recovery updates the resolved share. Resetting the fleet preserves the recorded incidents.</p>
+{% endblock %}
